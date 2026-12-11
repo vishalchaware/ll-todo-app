@@ -2,6 +2,20 @@ import { describe, test, expect } from "bun:test";
 import { createTodoStore } from "@/app/lib/store/todoStore";
 
 describe("todoStore", () => {
+  test("updates and clears search without changing todos", () => {
+    const store = createTodoStore();
+    store.getState().addTodo("Buy milk");
+    const todos = store.getState().todos;
+
+    expect(store.getState().search).toBe("");
+    store.getState().setSearch("MILK");
+    expect(store.getState().search).toBe("MILK");
+    expect(store.getState().todos).toBe(todos);
+    store.getState().setSearch("");
+    expect(store.getState().search).toBe("");
+    expect(store.getState().todos).toBe(todos);
+  });
+
   test("initializes with empty todos array", () => {
     const store = createTodoStore();
     const state = store.getState();

@@ -1,8 +1,32 @@
 import { describe, test, expect } from "bun:test";
-import { addTodo, deleteTodo, toggleTodo, editTodo, generateId } from "@/app/lib/logic/todoLogic";
+import { addTodo, deleteTodo, toggleTodo, editTodo, generateId, searchTodos } from "@/app/lib/logic/todoLogic";
 import type { Todo } from "@/app/lib/types/todo";
 
 describe("todoLogic", () => {
+  describe("searchTodos", () => {
+    test("matches partial text case-insensitively without mutating todos", () => {
+      const todos: Todo[] = [
+        { id: "1", text: "Buy Milk", completed: false, createdAt: 1 },
+        { id: "2", text: "Walk dog", completed: true, createdAt: 2 },
+        { id: "3", text: "MILK bread", completed: true, createdAt: 3 },
+      ];
+
+      expect(searchTodos(todos, " mIlK ")).toEqual([todos[0], todos[2]]);
+      expect(todos.map((todo) => todo.id)).toEqual(["1", "2", "3"]);
+      expect(searchTodos(todos, "missing")).toEqual([]);
+    });
+
+    test("returns all todos for empty or whitespace-only searches", () => {
+      const todos: Todo[] = [
+        { id: "1", text: "Buy milk", completed: false, createdAt: 1 },
+      ];
+
+      expect(searchTodos(todos, "")).toEqual(todos);
+      expect(searchTodos(todos, "   ")).toEqual(todos);
+      expect(searchTodos([], "milk")).toEqual([]);
+    });
+  });
+
   describe("generateId", () => {
     test("generates a unique string id", () => {
       const id1 = generateId();

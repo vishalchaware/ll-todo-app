@@ -4,6 +4,8 @@ import { addTodo, deleteTodo, toggleTodo, editTodo } from "@/app/lib/logic/todoL
 
 export interface TodoStore {
   todos: Todo[];
+  search: string;
+  setSearch: (search: string) => void;
   addTodo: (text: string) => void;
   deleteTodo: (id: string) => void;
   toggleTodo: (id: string) => void;
@@ -13,6 +15,8 @@ export interface TodoStore {
 export const createTodoStore = () => {
   return create<TodoStore>((set) => ({
     todos: [],
+    search: "",
+    setSearch: (search: string) => set({ search }),
     addTodo: (text: string) =>
       set((state) => ({ todos: addTodo(state.todos, text) })),
     deleteTodo: (id: string) =>

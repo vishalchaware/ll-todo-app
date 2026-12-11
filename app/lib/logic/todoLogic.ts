@@ -66,3 +66,14 @@ export function editTodo(todos: Todo[], id: string, newText: string): Todo[] {
     todo.id === id ? { ...todo, text: newText.trim() } : todo
   );
 }
+
+/**
+ * Filters todos by text, ignoring case
+ * @param todos - Current list of todos
+ * @param query - Search text
+ * @returns Todos matching the query
+ */
+export function searchTodos(todos: Todo[], query: string): Todo[] {
+  const search = query.trim().toLowerCase();
+  return todos.filter((todo) => todo.text.toLowerCase().includes(search));
+}

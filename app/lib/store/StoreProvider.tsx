@@ -20,7 +20,7 @@ export function TodoStoreProvider({ children }: TodoStoreProviderProps) {
   );
 }
 
-export function useTodoStore<T>(selector: (store: ReturnType<typeof createTodoStore>["getState"]) => T): T {
+export function useTodoStore<T>(selector: (store: ReturnType<ReturnType<typeof createTodoStore>["getState"]>) => T): T {
   const todoStoreContext = useContext(TodoStoreContext);
 
   if (!todoStoreContext) {

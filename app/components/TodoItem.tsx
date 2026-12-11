@@ -33,6 +33,7 @@ export function TodoItem({ todo }: TodoItemProps) {
       <li className="flex items-center gap-3 p-4 border-b border-border hover:bg-gray-50 transition-colors">
         <input
           type="text"
+          aria-label="Edit todo text"
           value={editText}
           onChange={(e) => setEditText(e.target.value)}
           className="flex-1 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-black"
